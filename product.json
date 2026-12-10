@@ -1,0 +1,52 @@
+{
+  "name": "JobQuote",
+  "shortName": "JobQuote",
+  "tagline": "Job estimate calculator",
+  "description": "Build job estimates for tradespeople and small contractors. Materials + labor + margin -> total, locally. CSV/JSON export and stats. No servers, no accounts, no telemetry.",
+  "theme": "#ea580c",
+  "category": "Productivity",
+  "price": "24",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "card",
+  "free": { "text": "Manual quotes (up to 10/month)", "aiLimit": null },
+  "pro": { "text": "Everything in Free, no monthly limit", "price": "$24 once" },
+  "features": [
+    "Quote builder: materials, labor hours, rate, margin",
+    "Automatic total = (materials + labor) x (1 + margin)",
+    "Quote list with status tracking (draft / sent / accepted / rejected)",
+    "CSV / JSON export in clean columns",
+    "IndexedDB local storage — zero upload",
+    "Installable PWA (Windows, macOS, Linux, Android, iOS browsers)"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "100% on-device (IndexedDB), zero upload" },
+    { "label": "Formula", "value": "Total = (materials + labor) x (1 + margin)" },
+    { "label": "Export", "value": "CSV + JSON in clean columns" },
+    { "label": "Price", "value": "$24 one-time (Pro); Free tier with a soft monthly limit" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "JobQuote vs quoting apps",
+    "headers": ["JobQuote", "Quoting apps"],
+    "rows": [
+      ["$24 once", "Subscription $15-50/mo"],
+      ["100% local", "Cloud + account required"],
+      ["Full formula control", "Hidden or fixed pricing"]
+    ]
+  },
+  "faq": [
+    { "q": "Where is my data stored?", "a": "On your device in IndexedDB. Nothing is uploaded." },
+    { "q": "How is the total calculated?", "a": "Total = (materials + labor hours x rate) x (1 + margin %). You control every input." },
+    { "q": "Is there a free version?", "a": "Yes — manual quotes (up to 10/month) are free. Pro removes the limit." },
+    { "q": "Does it use AI?", "a": "Not yet — AI-assisted estimating is a planned Phase 2 feature. This release is fully manual and local." }
+  ],
+  "differentiator": "One-time price + local-first privacy + a transparent materials/labor/margin formula.",
+  "keywords": ["job estimate", "quote", "contractor", "trades", "local", "offline", "privacy", "estimate calculator"],
+  "jsonldType": "SoftwareApplication",
+  "social": "JobQuote: build job estimates locally (materials + labor + margin), $24 once, zero upload.",
+  "ai": "",
+  "crossLinks": [
+    { "name": "GigPipeline — Freelance Client CRM (Notion template)", "desc": "Client-management template for the same freelancer audience.", "url": "" }
+  ]
+}
