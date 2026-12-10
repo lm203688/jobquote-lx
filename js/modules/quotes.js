@@ -31,7 +31,7 @@ export function makeQuotes(config, ctx) {
     const subtotal = (Number(materials) || 0) + labor;
     return round2(subtotal * (1 + (Number(margin) || 0) / 100));
   }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function nowIso() { return new Date().toISOString(); }
 
   async function list() {
