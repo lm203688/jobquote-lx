@@ -40,8 +40,8 @@ export function makeQuotes(config, ctx) {
   }
 
   async function add(rec) {
-    if (!manualLimit.canUse()) {
-      return { ok: false, error: 'Manual-entry limit reached for this month (up to ' + manualLimit.max + '). Pro removes the limit — coming soon.' };
+    if (!ctx.pro.isPro() && !manualLimit.canUse()) {
+      return { ok: false, error: 'Manual-entry limit reached for this month (up to ' + manualLimit.max + '). Pro removes the limit.' };
     }
     rec = Object.assign({ status: 'draft', createdAt: nowIso(), updatedAt: nowIso() }, rec);
     rec.total = calcTotal(rec.materials, rec.hours, rec.rate, rec.margin);
@@ -63,7 +63,7 @@ export function makeQuotes(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Quotes</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade" disabled title="Paddle checkout is configured at release">Upgrade to Pro ($24) — coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($24)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3 data-x="formTitle">New quote</h3>' +
@@ -90,6 +90,8 @@ export function makeQuotes(config, ctx) {
       '<div class="panel narrow"><h3>Quote list</h3><div data-x="list"></div></div>';
 
     const q = (x) => el.querySelector('[data-x="' + x + '"]');
+    const upgradeBtn = el.querySelector('[data-x="upgrade"]');
+    if (upgradeBtn) upgradeBtn.addEventListener('click', () => ctx.pro && ctx.pro.openCheckout());
     const refresh = () => { renderLimits(); renderList(); };
     const renderLimits = () => {
       q('limits').textContent = 'Free limit this month — manual: ' + manualLimit.remaining() + '/' + manualLimit.max + '.';
